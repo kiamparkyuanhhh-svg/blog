@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FragZone — E-Sports Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #0b0e14;
+            --surface:  #111520;
+            --card:     #161b27;
+            --border:   #1f2a3c;
+            --cyan:     #00f0ff;
+            --purple:   #8b5cf6;
+            --red:      #ff2d55;
+            --text:     #e2e8f0;
+            --muted:    #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ===== HEADER ===== */
+        /* Main site header — sticky top bar with logo and nav */
+        header {
+            background: rgba(11,14,20,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 2rem;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        /* Site brand title using h1 */
+        header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #fff;
+        }
+
+        header h1 span { color: var(--cyan); text-shadow: 0 0 16px var(--cyan); }
+
+        /* Main navigation using nav, ul, li, a */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover { color: var(--cyan); }
+
+        /* ===== HERO BANNER ===== */
+        .hero {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        /* Hero image — URL placed directly in the img src attribute in HTML */
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,14,20,1) 0%, rgba(11,14,20,0.35) 60%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.7rem;
+            border-radius: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #fff;
+            max-width: 620px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+        }
+
+        .hero-meta { font-size: 0.82rem; color: #a0aec0; }
+
+        /* ===== PAGE LAYOUT ===== */
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Section divider label */
+        .section-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ===== MAIN CONTENT AREA ===== */
+        main { display: flex; flex-direction: column; gap: 2rem; }
+
+        /* ===== BLOG POST ARTICLES ===== */
+        /* article element wraps each individual blog post */
+        article {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        article:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+        /* Post cover image — src URL is written directly in the HTML below */
+        .post-img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-content { padding: 1.5rem 1.8rem; }
+
+        /* Category badge */
+        .badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2px;
+            margin-bottom: 0.7rem;
+        }
+
+        .badge-fps    { background: rgba(255,45,85,0.15);  color: var(--red);    border: 1px solid var(--red);    }
+        .badge-moba   { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid var(--purple); }
+        .badge-ind    { background: rgba(0,240,255,0.1);   color: var(--cyan);   border: 1px solid var(--cyan);   }
+
+        /* Post heading h2 */
+        article h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        article h2 a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        article h2 a:hover { color: var(--cyan); }
+
+        /* Post metadata: author + time */
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.9rem;
+        }
+
+        .post-meta time { font-style: italic; }
+        .dot { color: var(--border); }
+
+        article p { font-size: 0.92rem; color: #94a3b8; margin-bottom: 1rem; }
+
+        /* Blockquote — highlighted pull quote inside article */
+        blockquote {
+            border-left: 3px solid var(--cyan);
+            padding: 0.6rem 1rem;
+            margin: 0.8rem 0 1rem;
+            background: rgba(0,240,255,0.04);
+            color: #cbd5e1;
+            font-style: italic;
+            font-size: 0.92rem;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Read more link */
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: gap 0.2s;
+        }
+
+        .read-more:hover { gap: 0.7rem; }
+
+        /* ===== SIDEBAR ===== */
+        /* aside element for supplementary content */
+        aside { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* Individual sidebar section elements */
+        aside section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.3rem;
+            border-radius: 4px;
+        }
+
+        aside section h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Author avatar — img URL placed directly in src in HTML */
+        .author-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 0.8rem;
+            border: 2px solid var(--cyan);
+        }
+
+        .author-bio { text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+        .author-bio strong {
+            display: block;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Recent posts list */
+        .recent-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .recent-list li {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.9rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .recent-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+        /* Thumbnail image in recent posts — URL placed in src in HTML */
+        .recent-thumb {
+            width: 54px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .recent-info a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 500;
+            display: block;
+            line-height: 1.35;
+            margin-bottom: 0.2rem;
+            transition: color 0.2s;
+        }
+
+        .recent-info a:hover { color: var(--cyan); }
+        .recent-info time { font-size: 0.75rem; color: var(--muted); font-style: italic; }
+
+        /* Categories list */
+        .cat-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+
+        .cat-list li a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.2s;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cat-list li:last-child a { border-bottom: none; }
+        .cat-list li a:hover { color: var(--cyan); }
+        .cat-list li a em { font-style: normal; color: var(--border); font-size: 0.78rem; }
+
+        /* ===== FOOTER ===== */
+        /* footer element with contact info and links */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 2rem;
+        }
+
+        footer h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+
+        footer p, footer address { font-size: 0.83rem; color: var(--muted); font-style: normal; line-height: 1.7; }
+        footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+        footer ul li a { color: var(--muted); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+        footer ul li a:hover { color: var(--cyan); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page-wrapper { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 1.8rem; }
+            nav ul { gap: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         SITE HEADER
+         Semantic elements used: <header> <h1> <nav> <ul> <li> <a>
+    ============================================================ -->
+    <header>
+        <div class="header-inner">
+
+            <!-- Site title — h1 is the top-level heading for the whole page -->
+            <h1>FRAG<span>ZONE</span></h1>
+
+            <!-- Primary site navigation -->
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Tournaments</a></li>
+                    <li><a href="#">Teams</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ============================================================
+         HERO FEATURED ARTICLE
+         Semantic elements used: <section> <img> <h2> <time>
+         IMAGE: URL written directly into the src attribute below
+    ============================================================ -->
+    <section class="hero" aria-label="Featured article">
+
+        <!--
+            HOW TO CHANGE THIS IMAGE:
+            Replace the URL in src="..." with your own image URL.
+            Example: src="https://your-image-site.com/myimage.jpg"
+        -->
+        <img
+            class="hero-img"
+            src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=80"
+            alt="E-sports arena packed with fans watching a championship tournament on massive screens">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-tag">&#128308; Live Coverage</span>
+            <h2>Worlds 2025: Team Liquid Clinches Grand Finals in Stunning Comeback</h2>
+            <p class="hero-meta">
+                By <strong>Marcus Tan</strong> ·
+                <time datetime="2025-05-17">17 May 2025</time> · 8 min read
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ============================================================
+         PAGE LAYOUT — main + sidebar grid
+    ============================================================ -->
+    <div class="page-wrapper">
+
+        <!-- ============================================================
+             MAIN CONTENT AREA
+             Semantic elements: <main> <article> <h2> <p> <blockquote>
+                                <time> <strong> <em> <img> <a>
+        ============================================================ -->
+        <main aria-label="Blog posts">
+
+            <p class="section-label">Latest Articles</p>
+
+            <!-- ==================== ARTICLE 1 ==================== -->
+            <!-- Blog post about Valorant Champions roster changes -->
+            <article>
+
+                <!--
+                    POST COVER IMAGE — URL written directly in src
+                    To change: replace the URL in src="..." below
+                -->
+                <img
+                    class="post-img"
+                    src="https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?w=900&q=80"
+                    alt="Two professional gamers competing at a Valorant tournament on a lit stage">
+
+                <div class="post-content">
+
+                    <!-- Article category label -->
+                    <span class="badge badge-fps">FPS</span>
+
+                    <!-- Article heading using h2 (h1 is the site brand) -->
+                    <h2>
+                        <a href="#">Valorant Champions 2025: Every Roster Change You Need to Know</a>
+                    </h2>
+
+                    <!-- Post metadata using time element -->
+                    <div class="post-meta">
+                        <span>By <strong>Aisha Lim</strong></span>
+                        <span class="dot">·</span>
+                        <time datetime="2025-05-14">14 May 2025</time>
+                        <span class="dot">·</span>
+                        <em>6 min read</em>
+                    </div>
+
+                    <p>
+                        The off-season shakeups have been <strong>relentless</strong>. From surprise IGL swaps
+                        to a jaw-dropping trade between two top-10 squads, the road to Champions looks
+                        completely different from last year. Here's every move that actually matters.
+                    </p>
+
+                    <!-- Blockquote — pull quote from a pro player interview -->
+                    <blockquote>
+                        "The meta has shifted so hard that mechanics alone won't win you rounds anymore —
+                        you need a five-man brain." — TenZ, post-match interview
+                    </blockquote>
+
+                    <p>
+                        We break down which <em>duelist mains</em> found new homes, which orgs took a
+                        gamble on unproven talent, and which roster looks like an instant championship contender.
+                    </p>
+
+                    <a href="#" class="read-more" aria-label="Read full Valorant Champions roster article">
+                        Read Full Article →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- ==================== ARTICLE 2 ==================== -->
+            <!-- Blog post about League of Legends jungle patch -->
+            <article>
+
+                <!--
+                    POST COVER IMAGE — URL written directly in src
+                    To change: replace the URL in src="..." below
+                -->
+                <img
+                    class="post-img"
+                    src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=900&q=80"
+                    alt="Professional gamer focused at a multi-monitor RGB gaming PC setup">
+
+                <div class="post-content">
+
+                    <span class="badge badge-moba">MOBA</span>
+
+                    <h2>
+                        <a href="#">Why the New Jungle Patch is Breaking League of Legends Pro Play</a>
+                    </h2>
+
+                    <div class="post-meta">
+                        <span>By <strong>Daniel Ong</strong></span>
+                        <span class="dot">·</span>
+                        <time datetime="2025-05-10">10 May 2025</time>
+                        <span class="dot">·</span>
+                        <em>9 min read</em>
+                    </div>
+
+                    <p>
+                        Patch 14.12 dropped three weeks ago and the professional scene hasn't recovered.
+                        <strong>Win rates are all over the place</strong>, coaches are scrambling to adapt
+                        draft strategies, and at least two teams have publicly called the changes
+                        "fundamentally broken" for competitive play.
+                    </p>
+
+                    <blockquote>
+                        "We practiced for 14 hours on Tuesday and still don't have a consistent answer to
+                        the new Void Grub objective. It's genuinely chaotic." — Anonymous LCS coach
+                    </blockquote>
+
+                    <p>
+                        We spoke to five analysts and broke down <em>data across 200 pro games</em>
+                        to find out which junglers thrive under the new rules — and which are just bait picks.
+                    </p>
+
+                    <a href="#" class="read-more" aria-label="Read full League of Legends jungle patch article">
+                        Read Full Article →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- ==================== ARTICLE 3 ==================== -->
+            <!-- Blog post about e-sports industry / prize pools -->
+            <article>
+
+                <!--
+                    POST COVER IMAGE — URL written directly in src
+                    To change: replace the URL in src="..." below
+                -->
+                <img
+                    class="post-img"
+                    src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=900&q=80"
+                    alt="Close-up of a gaming keyboard and mouse on a glowing desk">
+
+                <div class="post-content">
+
+                    <span class="badge badge-ind">Industry</span>
+
+                    <h2>
+                        <a href="#">The Prize Pool Problem: Are E-Sports Salaries Finally Catching Up?</a>
+                    </h2>
+
+                    <div class="post-meta">
+                        <span>By <strong>Marcus Tan</strong></span>
+                        <span class="dot">·</span>
+                        <time datetime="2025-04-28">28 April 2025</time>
+                        <span class="dot">·</span>
+                        <em>11 min read</em>
+                    </div>
+
+                    <p>
+                        The global e-sports market crossed <strong>$2.1 billion in revenue</strong> last year,
+                        yet the average tier-2 pro player still earns less than a barista in Singapore.
+                        Something doesn't add up — and the players are starting to push back.
+                    </p>
+
+                    <p>
+                        From player unions to revenue-sharing models borrowed from the NBA, we look at
+                        five structural changes that could <em>actually fix</em> how the money flows
+                        in competitive gaming — and which orgs are already leading the way.
+                    </p>
+
+                    <a href="#" class="read-more" aria-label="Read full e-sports salary article">
+                        Read Full Article →
+                    </a>
+
+                </div>
+            </article>
+
+        </main><!-- end main -->
+
+        <!-- ============================================================
+             SIDEBAR
+             Semantic elements: <aside> <section> <h3> <ul> <li>
+                                <img> <time> <strong> <em> <a>
+        ============================================================ -->
+        <aside aria-label="Sidebar">
+
+            <!-- About the author -->
+            <section aria-labelledby="about-heading">
+                <h3 id="about-heading">About</h3>
+
+                <!--
+                    AUTHOR AVATAR IMAGE — URL written directly in src
+                    To change: replace the URL in src="..." below
+                -->
+                <img
+                    class="author-avatar"
+                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80"
+                    alt="FragZone editor Marcus Tan profile photo">
+
+                <div class="author-bio">
+                    <strong>Marcus Tan</strong>
+                    Lead editor at FragZone. Former semi-pro CS:GO player turned
+                    journalist. Covering competitive gaming since 2018.
+                </div>
+            </section>
+
+            <!-- Recent posts with thumbnail images -->
+            <section aria-labelledby="recent-heading">
+                <h3 id="recent-heading">Recent Posts</h3>
+                <ul class="recent-list">
+
+                    <li>
+                        <!-- Thumbnail — URL written directly in src -->
+                        <img
+                            class="recent-thumb"
+                            src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=120&q=70"
+                            alt="Esports championship arena">
+                        <div class="recent-info">
+                            <a href="#">Worlds 2025: Team Liquid's Stunning Comeback</a>
+                            <time datetime="2025-05-17">17 May 2025</time>
+                        </div>
+                    </li>
+
+                    <li>
+                        <img
+                            class="recent-thumb"
+                            src="https://images.unsplash.com/photo-1600861195091-690c92f1d2cc?w=120&q=70"
+                            alt="Valorant tournament stage">
+                        <div class="recent-info">
+                            <a href="#">Valorant Champions 2025 Roster Moves</a>
+                            <time datetime="2025-05-14">14 May 2025</time>
+                        </div>
+                    </li>
+
+                    <li>
+                        <img
+                            class="recent-thumb"
+                            src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=120&q=70"
+                            alt="Pro gamer at RGB PC setup">
+                        <div class="recent-info">
+                            <a href="#">Patch 14.12 Breaking LCS Pro Play</a>
+                            <time datetime="2025-05-10">10 May 2025</time>
+                        </div>
+                    </li>
+
+                    <li>
+                        <img
+                            class="recent-thumb"
+                            src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=120&q=70"
+                            alt="Gaming keyboard closeup">
+                        <div class="recent-info">
+                            <a href="#">E-Sports Salary Problem Explained</a>
+                            <time datetime="2025-04-28">28 April 2025</time>
+                        </div>
+                    </li>
+
+                </ul>
+            </section>
+
+            <!-- Categories section -->
+            <section aria-labelledby="cat-heading">
+                <h3 id="cat-heading">Categories</h3>
+                <ul class="cat-list">
+                    <li><a href="#">FPS <em>(18)</em></a></li>
+                    <li><a href="#">MOBA <em>(14)</em></a></li>
+                    <li><a href="#">Battle Royale <em>(9)</em></a></li>
+                    <li><a href="#">Industry <em>(11)</em></a></li>
+                    <li><a href="#">Tournaments <em>(22)</em></a></li>
+                    <li><a href="#">Gear &amp; Reviews <em>(7)</em></a></li>
+                </ul>
+            </section>
+
+        </aside><!-- end aside -->
+
+    </div><!-- end page-wrapper -->
+
+    <!-- ============================================================
+         SITE FOOTER
+         Semantic elements: <footer> <section> <h3> <p> <ul> <li>
+                            <a> <address>
+    ============================================================ -->
+    <footer>
+        <div class="footer-inner">
+
+            <!-- Footer brand blurb -->
+            <section aria-labelledby="footer-brand">
+                <h3 id="footer-brand">FragZone</h3>
+                <p>Your home for serious e-sports journalism. News, analysis,
+                   tournament coverage, and industry deep-dives — no fluff, just facts.</p>
+            </section>
+
+            <!-- Footer quick links -->
+            <section aria-labelledby="footer-links">
+                <h3 id="footer-links">Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Tournaments</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </section>
+
+            <!-- Footer contact address -->
+            <section aria-labelledby="footer-contact">
+                <h3 id="footer-contact">Contact</h3>
+                <address>
+                    Email: <a href="mailto:tips@fragzone.gg" style="color:#64748b;">tips@fragzone.gg</a><br>
+                    Twitter: <a href="#" style="color:#64748b;">@FragZoneGG</a><br>
+                    Discord: <a href="#" style="color:#64748b;">discord.gg/fragzone</a>
+                </address>
+            </section>
+
+        </div>
+
+        <p class="footer-bottom">
+            &copy; 2025 FragZone &mdash; All rights reserved. Built with semantic HTML.
+        </p>
+    </footer>
+
+</body>
+</html>
